@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>รายงานตรวจวัดความดังเสียง — Eveandboy Lot1 vs Lot2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0c0f11;
+  --bg2:#111518;
+  --panel:#161b1f;
+  --panel2:#1a2025;
+  --line:#252d33;
+  --line2:#2f3940;
+  --txt:#e8ede9;
+  --txt2:#9fb0a8;
+  --txt3:#5f6f68;
+  --green:#3ee07f;
+  --green-dim:#1f8a4f;
+  --amber:#ffb454;
+  --red:#ff6a5e;
+  --cyan:#5ad6e8;
+  --mono:'IBM Plex Mono',monospace;
+  --disp:'Prompt',sans-serif;
+  --body:'Sarabun',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--txt);
+  font-family:var(--body);
+  font-size:16px;
+  line-height:1.65;
+  position:relative;
+  overflow-x:hidden;
+}
+/* scanline + vignette atmosphere */
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    repeating-linear-gradient(0deg,rgba(255,255,255,.012) 0 1px,transparent 1px 3px),
+    radial-gradient(ellipse 120% 80% at 50% -10%,rgba(62,224,127,.05),transparent 50%),
+    radial-gradient(ellipse 100% 100% at 50% 110%,rgba(0,0,0,.5),transparent 60%);
+}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
+
+/* ============ HERO ============ */
+header{padding:64px 0 40px;border-bottom:1px solid var(--line)}
+.kicker{
+  font-family:var(--mono);font-size:12px;letter-spacing:.35em;text-transform:uppercase;
+  color:var(--green);display:flex;align-items:center;gap:14px;margin-bottom:22px;
+}
+.kicker::before,.kicker::after{content:'';height:1px;background:var(--green-dim);width:42px;opacity:.6}
+h1{
+  font-family:var(--disp);font-weight:600;font-size:clamp(30px,4.6vw,52px);
+  line-height:1.18;letter-spacing:-.01em;max-width:820px;
+}
+h1 .hl{color:var(--green)}
+.sub{color:var(--txt2);max-width:680px;margin-top:16px;font-size:17px}
+.meta-row{
+  display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:28px;
+  font-family:var(--mono);font-size:13px;color:var(--txt3);
+}
+.meta-row b{color:var(--txt2);font-weight:500}
+
+/* verdict stamp */
+.hero-grid{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center}
+.stamp{
+  --c:var(--green);
+  border:3px solid var(--c);border-radius:14px;padding:18px 30px;text-align:center;
+  transform:rotate(-6deg);color:var(--c);
+  font-family:var(--disp);font-weight:700;
+  box-shadow:0 0 0 2px rgba(62,224,127,.12),0 0 44px rgba(62,224,127,.14),inset 0 0 30px rgba(62,224,127,.06);
+  animation:stampIn .55s cubic-bezier(.2,1.6,.4,1) .35s both;
+  white-space:nowrap;
+}
+.stamp .big{font-size:34px;letter-spacing:.06em;line-height:1.1}
+.stamp .small{font-family:var(--mono);font-size:11px;letter-spacing:.3em;opacity:.85;margin-top:4px}
+@keyframes stampIn{from{opacity:0;transform:rotate(-6deg) scale(2.2)}to{opacity:1;transform:rotate(-6deg) scale(1)}}
+@media(max-width:760px){.hero-grid{grid-template-columns:1fr}.stamp{justify-self:start;transform:rotate(-3deg)}}
+
+/* ============ SECTIONS ============ */
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+.sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:8px}
+.sec-num{font-family:var(--mono);color:var(--green);font-size:14px;letter-spacing:.2em}
+h2{font-family:var(--disp);font-weight:600;font-size:clamp(22px,3vw,30px)}
+.sec-desc{color:var(--txt2);max-width:760px;margin-bottom:34px}
+
+/* ============ KPI CARDS ============ */
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.kpi{
+  background:linear-gradient(180deg,var(--panel2),var(--panel));
+  border:1px solid var(--line);border-radius:12px;padding:22px 22px 18px;position:relative;overflow:hidden;
+}
+.kpi::after{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--green)}
+.kpi.fmt-mp4::after{background:var(--cyan)}
+.kpi .lab{font-family:var(--mono);font-size:11px;letter-spacing:.25em;color:var(--txt3);text-transform:uppercase}
+.kpi .lot{font-family:var(--disp);font-weight:600;font-size:18px;margin-top:4px}
+.kpi .val{font-family:var(--mono);font-weight:700;font-size:42px;letter-spacing:-.02em;margin-top:8px;color:var(--txt)}
+.kpi .unit{font-size:15px;font-weight:400;color:var(--txt3);margin-left:6px}
+.kpi .range{font-family:var(--mono);font-size:12px;color:var(--txt3);margin-top:4px}
+/* meter bar */
+.meter{height:8px;background:#0a0d0f;border-radius:4px;margin-top:16px;position:relative;border:1px solid var(--line)}
+.meter i{
+  position:absolute;top:1px;bottom:1px;border-radius:3px;
+  background:linear-gradient(90deg,var(--green-dim),var(--green));
+  box-shadow:0 0 10px rgba(62,224,127,.4);
+  animation:grow 1s cubic-bezier(.3,1,.3,1) both;
+  transform-origin:left;
+}
+.kpi.fmt-mp4 .meter i{background:linear-gradient(90deg,#1f7f8e,var(--cyan));box-shadow:0 0 10px rgba(90,214,232,.35)}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+.delta-band{
+  margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;
+}
+.delta{
+  border:1px dashed var(--line2);border-radius:12px;padding:18px 22px;
+  display:flex;align-items:center;gap:18px;background:rgba(62,224,127,.03);
+}
+.delta .dval{font-family:var(--mono);font-weight:700;font-size:30px;color:var(--green)}
+.delta p{color:var(--txt2);font-size:14.5px;line-height:1.5}
+.delta p b{color:var(--txt)}
+
+/* ============ STRIP PLOT ============ */
+.plot-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:30px 30px 22px}
+.plot-row{display:grid;grid-template-columns:150px 1fr;align-items:center;min-height:62px;border-bottom:1px solid var(--line)}
+.plot-row:last-of-type{border-bottom:none}
+.plot-lab{font-family:var(--disp);font-size:14.5px;font-weight:500}
+.plot-lab .n{display:block;font-family:var(--mono);font-size:11px;color:var(--txt3);font-weight:400}
+.track{position:relative;height:46px}
+.track .gridline{position:absolute;top:0;bottom:0;width:1px;background:var(--line)}
+.dot{
+  position:absolute;top:50%;width:11px;height:11px;border-radius:50%;
+  transform:translate(-50%,-50%);
+  background:var(--green);opacity:.78;cursor:pointer;
+  transition:transform .15s,opacity .15s;
+  box-shadow:0 0 6px rgba(62,224,127,.5);
+}
+.dot.mp4{background:var(--cyan);box-shadow:0 0 6px rgba(90,214,232,.45)}
+.dot:hover{transform:translate(-50%,-50%) scale(1.7);opacity:1;z-index:5}
+.meanline{
+  position:absolute;top:4px;bottom:4px;width:2px;background:var(--amber);
+  transform:translateX(-50%);box-shadow:0 0 8px rgba(255,180,84,.6);z-index:2;
+}
+.axis{display:grid;grid-template-columns:150px 1fr;margin-top:10px}
+.axis .ticks{position:relative;height:22px;font-family:var(--mono);font-size:11px;color:var(--txt3)}
+.axis .ticks span{position:absolute;transform:translateX(-50%)}
+.plot-legend{display:flex;gap:26px;margin-top:18px;font-size:13px;color:var(--txt2);flex-wrap:wrap}
+.plot-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:-1px}
+.plot-legend .lm{width:3px;height:14px;border-radius:1px;vertical-align:-3px}
+#tooltip{
+  position:fixed;z-index:50;pointer-events:none;opacity:0;transition:opacity .12s;
+  background:#06090a;border:1px solid var(--green-dim);border-radius:8px;
+  padding:8px 12px;font-family:var(--mono);font-size:12px;line-height:1.5;
+  box-shadow:0 8px 24px rgba(0,0,0,.6);max-width:280px;
+}
+#tooltip .tn{color:var(--green);font-weight:600}
+
+/* ============ FINDINGS ============ */
+.find-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.find{
+  background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px;
+  position:relative;transition:border-color .2s, transform .2s;
+}
+.find:hover{border-color:var(--line2);transform:translateY(-3px)}
+.find .tag{
+  display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;
+  padding:4px 10px;border-radius:99px;margin-bottom:16px;text-transform:uppercase;
+}
+.tag.warn{background:rgba(255,180,84,.12);color:var(--amber);border:1px solid rgba(255,180,84,.35)}
+.tag.info{background:rgba(90,214,232,.1);color:var(--cyan);border:1px solid rgba(90,214,232,.3)}
+.tag.ok{background:rgba(62,224,127,.1);color:var(--green);border:1px solid rgba(62,224,127,.3)}
+.find h3{font-family:var(--disp);font-weight:600;font-size:18.5px;margin-bottom:10px;line-height:1.4}
+.find p{color:var(--txt2);font-size:14.5px}
+.find p b{color:var(--txt)}
+.find .mono{font-family:var(--mono);font-size:12.5px;color:var(--amber)}
+
+/* ============ TABLES ============ */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.tab{
+  font-family:var(--disp);font-size:14px;font-weight:500;
+  background:var(--panel);color:var(--txt2);border:1px solid var(--line);
+  padding:9px 20px;border-radius:99px;cursor:pointer;transition:all .15s;
+}
+.tab:hover{color:var(--txt);border-color:var(--line2)}
+.tab.active{background:var(--green);color:#06140b;border-color:var(--green);font-weight:600}
+.tab .cnt{font-family:var(--mono);font-size:11px;opacity:.7;margin-left:6px}
+.tbl-wrap{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:840px}
+thead th{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--txt3);text-align:left;padding:14px 16px;border-bottom:1px solid var(--line2);
+  position:sticky;top:0;background:var(--panel);white-space:nowrap;
+}
+thead th.num{text-align:right}
+tbody td{padding:10px 16px;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody tr:last-child td{border-bottom:none}
+tbody tr{transition:background .12s}
+tbody tr:hover{background:rgba(62,224,127,.04)}
+td.song{font-family:var(--body);font-weight:500;max-width:260px}
+td.num{font-family:var(--mono);text-align:right;white-space:nowrap;color:var(--txt2)}
+td.num.main{color:var(--txt);font-weight:600}
+/* deviation bar */
+.dev{display:inline-flex;align-items:center;gap:8px}
+.devbar{width:120px;height:6px;background:#0a0d0f;border:1px solid var(--line);border-radius:3px;position:relative}
+.devbar::after{content:'';position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--line2)}
+.devbar i{position:absolute;top:1px;bottom:1px;border-radius:2px}
+.devbar i.pos{background:var(--amber)}
+.devbar i.neg{background:var(--cyan)}
+.badge{
+  display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.08em;
+  padding:2px 8px;border-radius:99px;margin-left:6px;white-space:nowrap;
+}
+.badge.lra{background:rgba(255,180,84,.12);color:var(--amber)}
+.badge.tp{background:rgba(255,106,94,.12);color:var(--red)}
+
+/* ============ CONCLUSION ============ */
+.conclude{
+  background:linear-gradient(135deg,rgba(62,224,127,.07),rgba(90,214,232,.04));
+  border:1px solid rgba(62,224,127,.25);border-radius:16px;padding:38px 40px;
+}
+.conclude h3{font-family:var(--disp);font-size:22px;font-weight:600;margin-bottom:14px}
+.conclude h3 .ck{color:var(--green);margin-right:10px}
+.conclude blockquote{
+  border-left:3px solid var(--green);padding:6px 0 6px 22px;margin:20px 0;
+  color:var(--txt);font-size:16.5px;line-height:1.8;
+}
+.steps{margin-top:26px;display:grid;gap:12px}
+.step{display:flex;gap:16px;align-items:flex-start}
+.step .no{
+  font-family:var(--mono);font-weight:600;font-size:13px;color:var(--green);
+  border:1px solid var(--green-dim);border-radius:8px;min-width:30px;height:30px;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;
+}
+.step p{color:var(--txt2);font-size:15px}
+.step p b{color:var(--txt)}
+
+footer{padding:40px 0 60px;color:var(--txt3);font-size:13px;font-family:var(--mono);line-height:2}
+
+/* reveal on load */
+.rv{animation:rise .7s cubic-bezier(.2,.8,.3,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.d1{animation-delay:.08s}.d2{animation-delay:.16s}.d3{animation-delay:.24s}.d4{animation-delay:.32s}
+
+@media print{
+  body{background:#fff;color:#111}
+  body::before{display:none}
+}
+</style>
+</head>
+<body>
+
+<div id="tooltip"></div>
+
+<header>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="kicker rv">AUDIO QC REPORT · EBU R128</div>
+        <h1 class="rv d1">รายงานตรวจวัดความดังเสียง<br>เพลย์ลิสต์ <span class="hl">Eveandboy</span> — Lot 1 เทียบ Lot 2</h1>
+        <p class="sub rv d2">ตรวจสอบข้อร้องเรียนจากลูกค้าว่า "เพลง Lot 2 ดังกว่า Lot 1" โดยวัดความดังจริงของไฟล์ทุกไฟล์ด้วยมาตรฐานสากล EBU R128 (มาตรฐานเดียวกับ Spotify / YouTube / สถานีโทรทัศน์)</p>
+        <div class="meta-row rv d3">
+          <span>ไฟล์ที่ตรวจ <b>112 ไฟล์</b></span>
+          <span>Lot 1 <b>48 เพลง</b> (MP3 + MP4)</span>
+          <span>Lot 2 <b>8 เพลง</b> (MP3 + MP4)</span>
+          <span>วันที่ตรวจ <b>11 มิ.ย. 2026</b></span>
+          <span>เครื่องมือ <b>FFmpeg ebur128 + loudnorm</b></span>
+        </div>
+      </div>
+      <div class="stamp rv d2">
+        <div class="big">✓ BALANCED</div>
+        <div class="small">สองล็อตดังเท่ากัน</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ 01 SUMMARY ============ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">01</span><h2>ผลสรุป — ความดังเฉลี่ยของแต่ละกลุ่ม</h2></div>
+    <p class="sec-desc">ค่า LUFS คือหน่วยวัด "ความดังที่หูคนรับรู้จริง" ตลอดทั้งเพลง — ตัวเลขยิ่งเข้าใกล้ 0 ยิ่งดัง หูมนุษย์จะเริ่มรู้สึกถึงความต่างเมื่อห่างกันเกิน ~1 LUFS</p>
+
+    <div class="kpi-grid">
+      <div class="kpi rv">
+        <div class="lab">MP3 · Integrated</div>
+        <div class="lot">Lot 1</div>
+        <div class="val">-16.41<span class="unit">LUFS</span></div>
+        <div class="range">ช่วง -16.66 → -16.31 (48 เพลง)</div>
+        <div class="meter"><i style="left:1%;width:78%"></i></div>
+      </div>
+      <div class="kpi rv d1">
+        <div class="lab">MP3 · Integrated</div>
+        <div class="lot">Lot 2</div>
+        <div class="val">-16.42<span class="unit">LUFS</span></div>
+        <div class="range">ช่วง -16.48 → -16.36 (8 เพลง)</div>
+        <div class="meter"><i style="left:1%;width:78%"></i></div>
+      </div>
+      <div class="kpi fmt-mp4 rv d2">
+        <div class="lab">MP4 · Integrated</div>
+        <div class="lot">Lot 1</div>
+        <div class="val">-15.93<span class="unit">LUFS</span></div>
+        <div class="range">ช่วง -16.18 → -15.66 (48 เพลง)</div>
+        <div class="meter"><i style="left:1%;width:82%"></i></div>
+      </div>
+      <div class="kpi fmt-mp4 rv d3">
+        <div class="lab">MP4 · Integrated</div>
+        <div class="lot">Lot 2</div>
+        <div class="val">-15.93<span class="unit">LUFS</span></div>
+        <div class="range">ช่วง -16.00 → -15.84 (8 เพลง)</div>
+        <div class="meter"><i style="left:1%;width:82%"></i></div>
+      </div>
+    </div>
+
+    <div class="delta-band">
+      <div class="delta rv d3">
+        <div class="dval">Δ 0.01</div>
+        <p><b>MP3: Lot1 เทียบ Lot2 ต่างกันเพียง 0.01 LUFS</b> — น้อยกว่าระดับที่หูมนุษย์รับรู้ได้ราว 100 เท่า ถือว่าเท่ากันสนิท</p>
+      </div>
+      <div class="delta rv d4">
+        <div class="dval">Δ 0.00</div>
+        <p><b>MP4: Lot1 เทียบ Lot2 เท่ากันพอดี</b> — ค่าเฉลี่ยทั้งสองล็อตอยู่ที่ -15.93 LUFS เท่ากันทุกตำแหน่งทศนิยม</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 STRIP PLOT ============ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">02</span><h2>การกระจายความดังรายเพลง</h2></div>
+    <p class="sec-desc">จุดแต่ละจุดคือ 1 เพลง วางตามค่าความดังจริง — จะเห็นว่าเพลงทุกล็อตทุกฟอร์แมตเกาะกลุ่มแน่นมาก (ผ่านการ Normalize มาอย่างดี) และเส้นค่าเฉลี่ยสีส้มของ Lot1 กับ Lot2 ทับกันแทบพอดี <em>ชี้เมาส์ที่จุดเพื่อดูชื่อเพลง</em></p>
+    <div class="plot-card rv" id="plot"></div>
+    <div class="plot-legend">
+      <span><i style="background:var(--green)"></i>เพลงในไฟล์ MP3</span>
+      <span><i style="background:var(--cyan)"></i>เพลงในไฟล์ MP4</span>
+      <span><i class="lm" style="background:var(--amber)"></i>ค่าเฉลี่ยของกลุ่ม</span>
+      <span style="font-family:var(--mono);font-size:12px">← เบาลง · ดังขึ้น →</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 FINDINGS ============ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">03</span><h2>ข้อค้นพบสำคัญจากการตรวจละเอียด</h2></div>
+    <p class="sec-desc">นอกจากความดังเฉลี่ยแล้ว เราตรวจจุดพีค สเปกไฟล์ และ metadata ที่ฝังในไฟล์ทุกไฟล์ — พบ 4 ประเด็นที่ทีมควรรู้</p>
+    <div class="find-grid">
+      <div class="find rv">
+        <span class="tag warn">⚠ ต้นเหตุที่เป็นไปได้สูงสุด</span>
+        <h3>MP3 ทุกไฟล์ฝัง iTunes Sound Check มาด้วย</h3>
+        <p>ไฟล์ MP3 ทั้ง 56 ไฟล์ (ทั้งสองล็อต) มี metadata <span class="mono">iTunNORM</span> ฝังอยู่ ซึ่งสั่งให้เครื่องเล่นที่รองรับ Sound Check / Auto Volume <b>ปรับวอลุ่มเองอัตโนมัติทีละเพลง</b> — ถ้าเครื่องเล่นหน้างานเปิดฟีเจอร์นี้ เสียงที่ออกจริงจะไม่ตรงกับไฟล์ <b>แนะนำให้ปิดโหมดนี้ที่เครื่องเล่น</b> (ไฟล์ MP4 ไม่มี metadata นี้)</p>
+      </div>
+      <div class="find rv d1">
+        <span class="tag info">ℹ ข้อสังเกต</span>
+        <h3>MP4 ดังกว่า MP3 อยู่ ~0.5 LUFS</h3>
+        <p>ชุด MP4 (-15.93) ดังกว่าชุด MP3 (-16.41) เล็กน้อยอย่างคงเส้นคงวา <b>เหมือนกันทั้งสองล็อต</b> จึงไม่ใช่สาเหตุของปัญหา Lot2 — แต่ถ้าหน้างานเล่นสลับไฟล์สองชนิดนี้ปนกัน อาจรู้สึกต่างได้เล็กน้อย ควรเลือกใช้ฟอร์แมตเดียวตลอดเพลย์ลิสต์</p>
+      </div>
+      <div class="find rv d2">
+        <span class="tag warn">⚠ เพลงไดนามิกกว้าง</span>
+        <h3>บางเพลงใน Lot2 "เหวี่ยง" แรงกว่าค่าเฉลี่ย</h3>
+        <p>เพลง <b>My Way</b> (LRA 8.1) และ <b>Vogue</b> (LRA 7.1) มีช่วงเบา-ดังกว้างมาก ท่อนฮุคจะพุ่งแรงกว่าความดังเฉลี่ย — ถ้าลูกค้าได้ยินช่วงฮุคพอดี จะรู้สึกว่า "เพลงล็อตใหม่ดังกว่า" ทั้งที่ค่าเฉลี่ยเท่ากัน (Lot1 ก็มีเพลงแบบนี้ เช่น Love Again LRA 9.0)</p>
+      </div>
+      <div class="find rv d3">
+        <span class="tag ok">✓ สเปกไฟล์ผ่านทั้งหมด</span>
+        <h3>สเปกเสียงเหมือนกันทุกไฟล์ ไม่มีไฟล์หลุดสเปก</h3>
+        <p>ทุกไฟล์เป็น <b>44.1 kHz / Stereo</b> — MP3 ที่ 128 kbps และ MP4 (AAC) ที่ ~130 kbps เท่ากันทั้งสองล็อต ความยาวเพลง MP3 กับ MP4 ตรงกันทุกคู่ แสดงว่ามาจากมาสเตอร์เดียวกัน · มีจุดเฝ้าระวังเดียวคือ <b>Vogue 1.mp4</b> True Peak -0.25 dBFS ใกล้เพดานสุดแต่ยังไม่เกิดเสียงแตก</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 TABLES ============ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">04</span><h2>ข้อมูลละเอียดรายเพลง</h2></div>
+    <p class="sec-desc">แถบ "เทียบค่าเฉลี่ยกลุ่ม" แสดงว่าเพลงนั้นดัง (ส้ม ขวา) หรือเบา (ฟ้า ซ้าย) กว่าค่าเฉลี่ยของกลุ่มแค่ไหน — สเกลเต็มแถบ = ±0.4 LUFS ซึ่งทุกเพลงอยู่ในเกณฑ์แคบมาก</p>
+    <div class="tabs" id="tabs"></div>
+    <div class="tbl-wrap"><table>
+      <thead><tr>
+        <th>เพลง</th>
+        <th class="num">ความดังเฉลี่ย (LUFS)</th>
+        <th>เทียบค่าเฉลี่ยกลุ่ม</th>
+        <th class="num">พีคชั่วขณะ</th>
+        <th class="num">พีคช่วงสั้น</th>
+        <th class="num">LRA (LU)</th>
+        <th class="num">True Peak (dBFS)</th>
+      </tr></thead>
+      <tbody id="tbody"></tbody>
+    </table></div>
+  </div>
+</section>
+
+<!-- ============ 05 CONCLUSION ============ -->
+<section>
+  <div class="wrap">
+    <div class="conclude rv">
+      <h3><span class="ck">✓</span>บทสรุปสำหรับแจ้งลูกค้า</h3>
+      <blockquote>
+        ทีมงานได้ตรวจวัดความดังของไฟล์เพลงทั้งหมด 112 ไฟล์ด้วยมาตรฐานสากล EBU R128 (มาตรฐานเดียวกับ Spotify/YouTube) ผลยืนยันว่าไฟล์เพลง Lot 1 และ Lot 2 ถูกปรับระดับความดังมา<b>เท่ากัน</b> (ต่างกันไม่เกิน 0.01 LUFS ซึ่งหูมนุษย์ไม่สามารถรับรู้ได้) <b>ปัญหาเสียงดังไม่เท่ากันจึงไม่ได้เกิดจากไฟล์เพลง</b> แนะนำให้ตรวจสอบการตั้งค่าระบบเสียง/เครื่องเล่นที่หน้างานตามแนวทางด้านล่าง
+      </blockquote>
+      <div class="steps">
+        <div class="step"><span class="no">1</span><p><b>ปิดโหมด Sound Check / Auto Volume / Loudness Normalization</b> ที่เครื่องเล่นหรือแอปที่ใช้เปิดเพลง — เพราะไฟล์ MP3 ทุกไฟล์มี metadata ที่ทำให้เครื่องเล่นบางรุ่นปรับวอลุ่มเองโดยไม่รู้ตัว</p></div>
+        <div class="step"><span class="no">2</span><p><b>ใช้ไฟล์ฟอร์แมตเดียวตลอดทั้งเพลย์ลิสต์</b> (MP3 ทั้งหมด หรือ MP4 ทั้งหมด) ไม่เล่นปนกัน เพราะชุด MP4 ดังกว่าชุด MP3 ~0.5 LUFS</p></div>
+        <div class="step"><span class="no">3</span><p><b>เช็ควอลุ่มของเครื่องเล่น/โซนเสียงแต่ละจุดให้ตั้งเท่ากัน</b> — หากเพลย์ลิสต์ Lot1 และ Lot2 ถูกเปิดจากเครื่องหรือโซนต่างกัน ความต่างจะมาจากการตั้งวอลุ่มหน้างาน ไม่ใช่จากไฟล์</p></div>
+        <div class="step"><span class="no">4</span><p><b>อธิบายลูกค้าเรื่องเพลงไดนามิกกว้าง</b> — เพลงอย่าง My Way และ Vogue ใน Lot2 มีท่อนฮุคที่พุ่งแรงตามต้นฉบับเพลง ซึ่งเป็นธรรมชาติของเพลง ไม่ใช่ความผิดพลาดของไฟล์</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    วิธีวัด: FFmpeg 8.1.1 · ฟิลเตอร์ ebur128 (Integrated/LRA/Max Momentary/Max Short-term/True Peak) + loudnorm (ค่าละเอียด 2 ตำแหน่ง) · ทุกไฟล์ถอดรหัสเสียงเต็มความยาวเพลง<br>
+    ข้อมูลดิบ: loudness-report-detailed.csv · จัดทำโดยทีมตรวจสอบคุณภาพเสียง · 11 มิถุนายน 2026
+  </div>
+</footer>
+
+<script>
+// ---- data: [song, lufs, maxMomentary, maxShortTerm, lra, truePeak] ----
+const DATA = {
+"Lot1-MP3":{mean:-16.41,rows:[
+["3D",-16.34,-13.8,-15,2.5,-5.81],["After LIKE",-16.34,-13.9,-14.5,3.2,-6.27],["APT.",-16.36,-13.8,-14.4,3.6,-5.85],["Armageddon",-16.46,-13.9,-14.4,3.6,-7.81],["As It Was",-16.38,-14.2,-15.3,2,-7.74],["Baby (feat. Ludacris)",-16.43,-13.2,-14.6,4.7,-5.44],["Bad Angel",-16.37,-13.9,-14.7,4.3,-5.71],["Beauty and a Beat (feat. Nicki Minaj)",-16.41,-14,-14.6,3.1,-5.87],["Born Again (feat. Doja Cat & RAYE)",-16.43,-12.3,-13.3,4.5,-6.58],["CHANEL",-16.39,-13.1,-14.6,2.6,-5.62],["Dracula (JENNIE Remix)",-16.45,-13.5,-14,4.9,-8.01],["earthquake",-16.45,-14.2,-14.9,4.5,-6.04],["Espresso",-16.42,-13.8,-15,2.8,-6.92],["ExtraL",-16.39,-13.5,-14.2,4.9,-6.53],["Feather",-16.42,-13.4,-14.4,3,-7.12],["Gabriela",-16.36,-10.8,-12.9,5.5,-2.86],["Gameboy",-16.42,-13.8,-14.5,3.5,-6.49],["Gimme More",-16.45,-12.7,-13.9,4.3,-6.12],["Golden",-16.37,-11.8,-13.1,6.5,-2.54],["Good Goodbye",-16.42,-12,-13.5,5.8,-2.26],["Houdini",-16.41,-13.9,-14.8,2.5,-6.65],["Illusion",-16.53,-12.4,-13.6,6.8,-1.96],["JUMP",-16.45,-13.8,-14.3,5.2,-6.35],["Levitating",-16.37,-13.2,-14.3,3.3,-6.92],["like JENNIE",-16.39,-13.1,-14,4.2,-5.94],["Love Again",-16.6,-12.9,-13.9,9,-3.44],["LOVE DIVE",-16.45,-14.4,-15,3,-7.75],["Love Hangover",-16.46,-13.5,-14.9,2,-7],["Magnetic",-16.47,-14.2,-14.9,4.1,-6.89],["Manchild",-16.42,-12.7,-13.4,6.6,-6.72],["Mantra",-16.39,-14,-14.8,2.4,-6.07],["Nonsense",-16.44,-12.8,-14.1,5.7,-5.99],["NOT CUTE ANYMORE (Sped Up ver.)",-16.45,-12.1,-13.9,4.5,-6.44],["Opalite",-16.39,-12.5,-13.9,6.2,-4.98],["PINKY UP",-16.38,-14.3,-14.9,2.6,-7.38],["Please Please Please",-16.39,-12.5,-13.9,5,-6.01],["Read your Mind",-16.42,-13.8,-14.7,5.9,-6.24],["REDRED",-16.39,-13.5,-15.1,3,-7.67],["Rockstar",-16.39,-13.9,-14.7,2.3,-4.96],["Sports car",-16.43,-13.6,-14.6,2.8,-6.38],["Supernova",-16.41,-13.5,-14,4.9,-6.24],["SWIM",-16.66,-12.1,-13.8,6.8,-3.28],["The Fate of Ophelia",-16.35,-11.8,-13.5,6.2,-1.96],["Touch",-16.4,-14,-15.1,2.6,-5.97],["Training Season",-16.38,-11.9,-12.9,3.6,-5.23],["What is Love_",-16.34,-13.6,-14.5,3,-7.59],["Whiplash",-16.38,-13.4,-13.9,2.5,-6.65],["Who is she",-16.31,-13.4,-14.3,4.7,-5.5]]},
+"Lot2-MP3":{mean:-16.42,rows:[
+["End Of An Era",-16.46,-13.9,-14.9,3,-7.03],["Jealous Type",-16.41,-13.5,-14.6,2.5,-6.2],["Just Keep Watching",-16.46,-13.9,-14.4,4.6,-7.42],["My Way",-16.43,-13.3,-14,8.1,-6.41],["New Woman (feat. ROSALÍA)",-16.36,-13.7,-14.7,2.7,-5.79],["RUNWAY",-16.41,-13.9,-14.7,4,-4.93],["Vogue",-16.39,-11.7,-12.9,7.1,-4.82],["When I'm With You (feat. Tyla)",-16.48,-13,-14.1,5.3,-5.66]]},
+"Lot1-MP4":{mean:-15.93,rows:[
+["3D",-15.81,-13.3,-14.5,2.4,-2.45],["After LIKE",-15.66,-13.1,-13.8,3.2,-4.13],["APT.",-15.9,-13.6,-14.1,3.3,-4.35],["Armageddon",-15.97,-13.5,-14,3.3,-5.84],["As It Was",-15.99,-13.9,-15,1.7,-6.83],["Baby (feat. Ludacris)",-15.97,-13,-14.3,4.5,-3.57],["Bad Angel",-15.89,-13.6,-14.4,4.1,-2.73],["Beauty and a Beat (feat. Nicki Minaj)",-15.9,-13.6,-14.3,2.8,-4.98],["Born Again (feat. Doja Cat & RAYE)",-15.93,-12.2,-13.2,4.2,-4.67],["CHANEL",-15.86,-12.8,-14.3,2.5,-3.64],["Dracula (JENNIE Remix)",-16.03,-13.2,-13.8,4.5,-5.43],["earthquake",-15.91,-13.7,-14.4,4.2,-3.09],["Espresso",-15.92,-13.6,-14.6,2.7,-4.58],["ExtraL",-15.97,-13.2,-13.8,4.7,-4.89],["Feather",-15.96,-12.8,-14.1,2.9,-4.73],["Gabriela",-15.92,-10.7,-12.5,5.3,-1.98],["Gameboy",-15.91,-13.3,-14.2,3.3,-4.76],["Gimme More",-15.99,-12.3,-13.5,4.3,-1.87],["Golden",-15.95,-11.6,-12.7,6.4,-1.82],["Good Goodbye",-16,-12.5,-12.8,6.6,-3.83],["Houdini",-16.01,-13.6,-14.5,2.4,-3.53],["Illusion",-16.12,-11.9,-13.2,6.6,-0.63],["JUMP",-15.92,-13.4,-14,5,-4.08],["Levitating",-15.91,-12.9,-14,3.1,-4.17],["like JENNIE",-15.9,-12.8,-13.7,4,-3.41],["Love Again",-16.18,-12.4,-13.3,8.7,-1.42],["LOVE DIVE",-15.91,-13.9,-14.5,2.8,-5.78],["Love Hangover",-15.97,-13,-14.6,1.9,-5.36],["Magnetic",-15.94,-13.8,-14.5,3.9,-5.27],["Manchild",-15.91,-12.2,-13.1,6.2,-4.38],["Mantra",-15.95,-13.7,-14.4,2.2,-3.95],["Nonsense",-16.02,-12.6,-13.8,5.4,-2.4],["NOT CUTE ANYMORE (Sped Up ver.)",-15.94,-11.8,-13.6,4.2,-3.89],["Opalite",-15.84,-12.1,-13.4,6,-3.37],["PINKY UP",-16,-14,-14.6,2.5,-5.21],["Please Please Please",-15.93,-12.3,-13.5,4.7,-4.42],["Read your Mind",-15.8,-13.1,-14,5.7,-4.53],["REDRED",-15.88,-13.2,-14.6,2.9,-6.05],["Rockstar",-15.89,-13.8,-14.4,2.1,-2.68],["Sports car",-15.92,-13.1,-14.1,2.8,-2.77],["Supernova",-15.86,-13,-13.6,4.7,-4.99],["SWIM",-16.15,-12.2,-13.5,6.6,-2.14],["The Fate of Ophelia",-15.97,-11.6,-13.1,6,-1.44],["Touch",-15.97,-12.9,-14.2,2,-2.76],["Training Season",-15.91,-11.6,-12.6,3.5,-3.34],["What is Love_",-15.87,-13.1,-14.2,2.8,-2.72],["Whiplash",-15.84,-12.9,-13.4,2.3,-3.48],["Who is she",-15.89,-12.8,-14,4.4,-3.84]]},
+"Lot2-MP4":{mean:-15.93,rows:[
+["End Of An Era",-15.93,-13.6,-14.5,2.8,-5.61],["Jealous Type",-15.89,-13,-14.1,2.5,-3.8],["Just Keep Watching",-16,-13.5,-14,4.3,-3.97],["My Way",-15.96,-13,-13.6,7.7,-4.6],["New Woman (feat. ROSALÍA)",-15.84,-13.3,-14.3,2.6,-3.44],["RUNWAY",-15.93,-13.5,-14.3,3.9,-3.05],["Vogue",-15.89,-11.3,-12.4,7.2,-0.25],["When I'm With You (feat. Tyla)",-15.98,-12.5,-13.7,5.3,-4.4]]}
+};
+
+// ---- strip plot ----
+const MIN=-16.75, MAX=-15.55;
+const pct=v=>((v-MIN)/(MAX-MIN))*100;
+const plot=document.getElementById('plot');
+const order=[["Lot1-MP3","Lot 1 · MP3","mp3"],["Lot2-MP3","Lot 2 · MP3","mp3"],["Lot1-MP4","Lot 1 · MP4","mp4"],["Lot2-MP4","Lot 2 · MP4","mp4"]];
+let html='';
+for(const [key,label,cls] of order){
+  const g=DATA[key];
+  html+=`<div class="plot-row"><div class="plot-lab">${label}<span class="n">${g.rows.length} เพลง · เฉลี่ย ${g.mean.toFixed(2)} LUFS</span></div><div class="track">`;
+  for(let t=-16.6;t<=-15.6+1e-6;t+=0.2) html+=`<span class="gridline" style="left:${pct(t)}%"></span>`;
+  html+=`<span class="meanline" style="left:${pct(g.mean)}%"></span>`;
+  g.rows.forEach(r=>{
+    html+=`<span class="dot ${cls}" style="left:${pct(r[1])}%" data-tip="<span class='tn'>${r[0].replace(/'/g,"&#39;")}</span><br>${r[1].toFixed(2)} LUFS · LRA ${r[4]} LU<br>True Peak ${r[5]} dBFS"></span>`;
+  });
+  html+=`</div></div>`;
+}
+plot.innerHTML=html;
+plot.insertAdjacentHTML('beforeend',`<div class="axis"><div></div><div class="ticks">${
+  [-16.6,-16.4,-16.2,-16.0,-15.8,-15.6].map(t=>`<span style="left:${pct(t)}%">${t.toFixed(1)}</span>`).join('')
+}</div></div>`);
+
+// tooltip
+const tip=document.getElementById('tooltip');
+plot.addEventListener('mouseover',e=>{
+  if(e.target.classList.contains('dot')){tip.innerHTML=e.target.dataset.tip;tip.style.opacity=1;}
+});
+plot.addEventListener('mousemove',e=>{
+  if(tip.style.opacity==='1'){
+    const x=Math.min(e.clientX+16,window.innerWidth-300);
+    tip.style.left=x+'px';tip.style.top=(e.clientY+18)+'px';
+  }
+});
+plot.addEventListener('mouseout',e=>{if(e.target.classList.contains('dot'))tip.style.opacity=0;});
+
+// ---- tables with tabs ----
+const tabsEl=document.getElementById('tabs'), tbody=document.getElementById('tbody');
+const tabDefs=[["Lot1-MP3","Lot 1 — MP3"],["Lot1-MP4","Lot 1 — MP4"],["Lot2-MP3","Lot 2 — MP3"],["Lot2-MP4","Lot 2 — MP4"]];
+tabDefs.forEach(([key,label],i)=>{
+  const b=document.createElement('button');
+  b.className='tab'+(i===0?' active':'');
+  b.innerHTML=`${label}<span class="cnt">${DATA[key].rows.length}</span>`;
+  b.onclick=()=>{document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));b.classList.add('active');render(key);};
+  tabsEl.appendChild(b);
+});
+function render(key){
+  const g=DATA[key];const SCALE=0.4; // ±0.4 LUFS = full half-bar
+  tbody.innerHTML=g.rows.map(r=>{
+    const dev=r[1]-g.mean;
+    const w=Math.min(Math.abs(dev)/SCALE,1)*50;
+    const bar=dev>=0
+      ?`<i class="pos" style="left:50%;width:${w}%"></i>`
+      :`<i class="neg" style="right:50%;width:${w}%"></i>`;
+    const lraBadge=r[4]>=6?`<span class="badge lra">ไดนามิกกว้าง</span>`:'';
+    const tpBadge=r[5]>=-1?`<span class="badge tp">พีคใกล้เพดาน</span>`:'';
+    return `<tr>
+      <td class="song">${r[0]}${lraBadge}${tpBadge}</td>
+      <td class="num main">${r[1].toFixed(2)}</td>
+      <td><span class="dev"><span class="devbar">${bar}</span><span style="font-family:var(--mono);font-size:11px;color:var(--txt3)">${dev>=0?'+':''}${dev.toFixed(2)}</span></span></td>
+      <td class="num">${r[2].toFixed(1)}</td>
+      <td class="num">${r[3].toFixed(1)}</td>
+      <td class="num">${r[4].toFixed(1)}</td>
+      <td class="num">${r[5].toFixed(2)}</td>
+    </tr>`;
+  }).join('');
+}
+render('Lot1-MP3');
+</script>
+</body>
+</html>
